@@ -42,24 +42,10 @@ h1, h2, h3, .serif { font-family:'DM Sans', Arial, sans-serif; font-weight:800; 
 .hero h1 { font-size:34px; margin:0; }
 .hero .subtitle { font-size:14px; color:var(--ink3); margin-top:6px; max-width:560px; }
 
-.platform { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:24px 28px; margin-bottom:30px; border-radius:var(--radius); background:var(--accent); color:#fff; box-shadow:var(--shadow); }
-.platform-copy { max-width:760px; }
-.platform-eyebrow { display:flex; align-items:center; gap:10px; margin:0 0 8px; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#C5E2D8; }
-.platform .badge { margin:0; background:#E6F1EB; color:var(--accent); }
-.platform h2 { margin:0; color:#fff; font-size:25px; line-height:1.2; }
-.platform p { margin:8px 0 0; color:#E0EEE8; font-size:13px; line-height:1.5; }
-.platform-action { flex:0 0 auto; }
-.platform .btn-primary { background:#fff; color:var(--accent); font-size:13px; font-weight:700; padding:11px 16px; }
-.platform .btn-primary:hover { background:var(--green-light); }
-
-.categories { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:22px; align-items:start; }
+.categories { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:22px; align-items:start; }
 .category { min-width:0; }
-.category-chat { border-left:1px solid var(--border); padding-left:22px; }
-.category-chat .card { min-height:136px; }
-.category-chat .card-footer { margin-top:auto; }
 .category-header { margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border); }
-.category-eyebrow { font-size:11.5px; font-weight:600; color:var(--ink3); text-transform:uppercase; letter-spacing:.08em; margin:0; }
-.category-header h2 { font-size:20px; margin:4px 0 0; }
+.category-header h2 { font-size:19px; margin:0; letter-spacing:.02em; }
 
 .grid { display:grid; grid-template-columns:1fr; gap:10px; }
 
@@ -133,10 +119,6 @@ h1, h2, h3, .serif { font-family:'DM Sans', Arial, sans-serif; font-weight:800; 
 .img-modal-content img { display:block; max-width:92vw; max-height:92vh; border-radius:8px; box-shadow:0 12px 40px rgba(0,0,0,.4); }
 .img-modal-close { position:absolute; top:-14px; right:-14px; width:32px; height:32px; border-radius:50%; border:none; background:var(--ink); color:#fff; font-size:18px; line-height:1; cursor:pointer; display:grid; place-items:center; box-shadow:0 4px 12px rgba(0,0,0,.3); }
 
-@media (max-width:1320px) {
-  .categories { grid-template-columns:repeat(3, minmax(0, 1fr)); }
-  .category-chat { border-left:none; padding-left:0; }
-}
 @media (max-width:1000px) {
   .categories { grid-template-columns:repeat(2, minmax(0, 1fr)); }
 }
@@ -145,9 +127,6 @@ h1, h2, h3, .serif { font-family:'DM Sans', Arial, sans-serif; font-weight:800; 
   .categories { grid-template-columns:1fr; gap:26px; }
   .hero-brand { flex-direction:column; align-items:flex-start; gap:12px; }
   .hero h1 { font-size:26px; }
-  .platform { flex-direction:column; align-items:stretch; padding:22px; }
-  .platform h2 { font-size:22px; }
-  .platform-action .btn { justify-content:center; width:100%; }
 }
 </style>
 </head>
@@ -164,31 +143,14 @@ h1, h2, h3, .serif { font-family:'DM Sans', Arial, sans-serif; font-weight:800; 
     </div>
   </div>
 
-  <section class="platform" aria-labelledby="platform-title">
-    <div class="platform-copy">
-      <div class="platform-eyebrow">Gestão de Projetos <span class="badge">Piloto</span></div>
-      <h2 id="platform-title">Plataforma de Projetos · Karoon e CNPC</h2>
-      <p>Relatórios mensais, acompanhamento de atividades e revisão financeira em um só lugar. Acesso por conta autorizada.</p>
-    </div>
-    <div class="platform-action">
-      <a class="btn btn-primary" href="https://inovatus-consultoria.github.io/gestao-projetos/MonthlyRep_Azure_Pilot.html" target="_blank" rel="noopener">Abrir plataforma <span class="arrow">&#8594;</span></a>
-    </div>
-  </section>
-
   <div class="categories">
-
-  <!-- ===================== REGULATORIO ===================== -->
-  <div class="category">
-    <div class="category-header">
-      <p class="category-eyebrow">Regulatório</p>
-      <h2>Prestação de Contas</h2>
-    </div>
+  <section class="category" aria-label="REGULATÓRIO">
+    <div class="category-header"><h2>REGULATÓRIO</h2></div>
     <div class="grid">
-
       <div class="card">
         <div class="card-top">
           <div class="card-icon-wrap">
-            <div class="card-icon">&#128202;</div>
+            <div class="card-icon">📊</div>
           </div>
           <span class="badge badge-amber">Protótipo</span>
         </div>
@@ -197,15 +159,14 @@ h1, h2, h3, .serif { font-family:'DM Sans', Arial, sans-serif; font-weight:800; 
           <span class="info-icon has-image" tabindex="0" role="button" aria-label="Ver fluxograma do processo de pré-análise" onclick="openImgModal('Fluxograma_Pre-Analise_PC_v3.jpg')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openImgModal('Fluxograma_Pre-Analise_PC_v3.jpg');}">i<span class="info-tooltip">Visualiza a pré-análise dos itens de material de consumo. Gera um painel interativo ou uma planilha Excel a partir do arquivo <strong>.json</strong> exportado pela IA. Clique para ver o fluxograma do processo.</span></span>
         </div>
         <div class="card-footer">
-          <a class="btn btn-primary" href="https://inovatus-consultoria.github.io/assistente_pc/" target="_blank" rel="noopener">Abrir ferramenta <span class="arrow">&#8594;</span></a>
+          <a class="btn btn-primary" href="https://inovatus-consultoria.github.io/assistente_pc/" target="_blank" rel="noopener">Abrir ferramenta <span class="arrow">→</span></a>
         </div>
       </div>
-
       <div class="card">
         <div class="card-top">
           <div class="card-icon-wrap">
-            <div class="card-icon">&#128203;</div>
-            <span class="lock-icon" title="Requer login Inovatus">&#128274;</span>
+            <div class="card-icon">📋</div>
+            <span class="lock-icon" title="Requer login Inovatus">🔒</span>
           </div>
           <span class="badge badge-red">Não pronto</span>
         </div>
@@ -214,14 +175,13 @@ h1, h2, h3, .serif { font-family:'DM Sans', Arial, sans-serif; font-weight:800; 
           <span class="info-icon" tabindex="0" aria-label="Sobre esta ferramenta">i<span class="info-tooltip">Gestão e acompanhamento das prestações de contas — checklist de ciclos, retornos e status. Ainda em desenvolvimento.</span></span>
         </div>
         <div class="card-footer">
-          <a class="btn btn-primary" href="https://inovatus-consultoria.github.io/painel_pc/Painel_PC.html" target="_blank" rel="noopener">Abrir ferramenta <span class="arrow">&#8594;</span></a>
+          <a class="btn btn-primary" href="https://inovatus-consultoria.github.io/painel_pc/Painel_PC.html" target="_blank" rel="noopener">Abrir ferramenta <span class="arrow">→</span></a>
         </div>
       </div>
-
       <div class="card">
         <div class="card-top">
           <div class="card-icon-wrap">
-            <div class="card-icon">&#128101;</div>
+            <div class="card-icon">👥</div>
           </div>
           <span class="badge badge-amber">Protótipo</span>
         </div>
@@ -232,25 +192,13 @@ h1, h2, h3, .serif { font-family:'DM Sans', Arial, sans-serif; font-weight:800; 
         <p class="card-subtitle">Controle de HH</p>
 
         <div class="card-footer">
-          <a class="btn btn-primary" href="https://inovatus-consultoria.github.io/analise_REF_equipe/" target="_blank" rel="noopener">Abrir ferramenta <span class="arrow">&#8594;</span></a>
+          <a class="btn btn-primary" href="https://inovatus-consultoria.github.io/analise_REF_equipe/" target="_blank" rel="noopener">Abrir ferramenta <span class="arrow">→</span></a>
         </div>
       </div>
-
-    </div>
-  </div>
-
-  <!-- ===================== APOIO OPERACIONAL ===================== -->
-  <div class="category">
-    <div class="category-header">
-      <p class="category-eyebrow">Apoio Operacional</p>
-      <h2>Preparação de Arquivos</h2>
-    </div>
-    <div class="grid">
-
       <div class="card">
         <div class="card-top">
           <div class="card-icon-wrap">
-            <div class="card-icon">&#128196;</div>
+            <div class="card-icon">📄</div>
           </div>
           <span class="badge badge-green">Em operação</span>
         </div>
@@ -259,14 +207,13 @@ h1, h2, h3, .serif { font-family:'DM Sans', Arial, sans-serif; font-weight:800; 
           <span class="info-icon" tabindex="0" aria-label="Sobre esta ferramenta">i<span class="info-tooltip">Extrai as abas relevantes do REF e do PTR-B em um formato limpo e estruturado. Passo recomendado antes de iniciar qualquer pré-análise com IA, garantindo que ela receba a informação necessária sem ruído.</span></span>
         </div>
         <div class="card-footer">
-          <a class="btn btn-primary" href="https://inovatus-consultoria.github.io/extrator_ptrb/" target="_blank" rel="noopener">Abrir ferramenta <span class="arrow">&#8594;</span></a>
+          <a class="btn btn-primary" href="https://inovatus-consultoria.github.io/extrator_ptrb/" target="_blank" rel="noopener">Abrir ferramenta <span class="arrow">→</span></a>
         </div>
       </div>
-
       <div class="card">
         <div class="card-top">
           <div class="card-icon-wrap">
-            <div class="card-icon">&#128196;</div>
+            <div class="card-icon">📄</div>
           </div>
           <span class="badge badge-green">Em operação</span>
         </div>
@@ -275,50 +222,12 @@ h1, h2, h3, .serif { font-family:'DM Sans', Arial, sans-serif; font-weight:800; 
           <span class="info-icon" tabindex="0" aria-label="Sobre esta ferramenta">i<span class="info-tooltip">Junta múltiplos arquivos PDF em um único documento, na ordem que você escolher. Útil para consolidar comprovantes e anexos antes de uma análise.</span></span>
         </div>
         <div class="card-footer">
-          <a class="btn btn-primary" href="https://inovatus-consultoria.github.io/mesclar_pdfs/mesclar-pdfs.html" target="_blank" rel="noopener">Abrir ferramenta <span class="arrow">&#8594;</span></a>
+          <a class="btn btn-primary" href="https://inovatus-consultoria.github.io/mesclar_pdfs/mesclar-pdfs.html" target="_blank" rel="noopener">Abrir ferramenta <span class="arrow">→</span></a>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- ===================== PROCESSOS INTERNOS ===================== -->
-  <div class="category">
-    <div class="category-header">
-      <p class="category-eyebrow">Processos Internos</p>
-      <h2>Gestão de Equipe</h2>
-    </div>
-    <div class="grid">
-
       <div class="card">
         <div class="card-top">
-          <div class="card-icon-wrap">
-            <div class="card-icon">&#127958;</div>
-            <span class="lock-icon" title="Requer login Inovatus">&#128274;</span>
-          </div>
-          <span class="badge badge-green">Em operação</span>
-        </div>
-                <div class="card-title-row">
-          <h3>Férias</h3>
-          <span class="info-icon" tabindex="0" aria-label="Sobre esta ferramenta">i<span class="info-tooltip">Cadastro de períodos de férias da equipe.</span></span>
-        </div>
-        <div class="card-footer">
-          <a class="btn btn-primary" href="https://inovatus-consultoria.github.io/ferias/ferias_final.html" target="_blank" rel="noopener">Abrir ferramenta <span class="arrow">&#8594;</span></a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ===================== CHATGPT ===================== -->
-  <div class="category category-chat">
-    <div class="category-header">
-      <p class="category-eyebrow">ChatGPT</p>
-      <h2>Assistentes e Skills</h2>
-    </div>
-    <div class="grid">
-      <div class="card">
-        <div class="card-top">
-          <div class="card-icon-wrap"><div class="card-icon">&#10024;</div></div>
+          <div class="card-icon-wrap"><div class="card-icon">✨</div></div>
           <span class="badge badge-green">Em operação</span>
         </div>
         <div class="card-title-row">
@@ -329,7 +238,7 @@ h1, h2, h3, .serif { font-family:'DM Sans', Arial, sans-serif; font-weight:800; 
       </div>
       <div class="card">
         <div class="card-top">
-          <div class="card-icon-wrap"><div class="card-icon">&#9992;</div></div>
+          <div class="card-icon-wrap"><div class="card-icon">✈</div></div>
           <span class="badge badge-green">Em operação</span>
         </div>
         <div class="card-title-row">
@@ -340,7 +249,7 @@ h1, h2, h3, .serif { font-family:'DM Sans', Arial, sans-serif; font-weight:800; 
       </div>
       <div class="card">
         <div class="card-top">
-          <div class="card-icon-wrap"><div class="card-icon">&#128101;</div></div>
+          <div class="card-icon-wrap"><div class="card-icon">👥</div></div>
           <span class="badge badge-green">Em operação</span>
         </div>
         <div class="card-title-row">
@@ -351,7 +260,52 @@ h1, h2, h3, .serif { font-family:'DM Sans', Arial, sans-serif; font-weight:800; 
         <div class="card-footer"><span class="btn btn-chat">Usar no ChatGPT</span></div>
       </div>
     </div>
-  </div>
+  </section>
+
+  <section class="category" aria-label="GESTÃO DE PROJETOS">
+    <div class="category-header"><h2>GESTÃO DE PROJETOS</h2></div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-top">
+          <div class="card-icon-wrap">
+            <div class="card-icon">📌</div>
+            <span class="lock-icon" title="Requer acesso autorizado">🔒</span>
+          </div>
+          <span class="badge badge-amber">Piloto</span>
+        </div>
+        <div class="card-title-row">
+          <h3>Plataforma de Projetos</h3>
+          <span class="info-icon" tabindex="0" aria-label="Sobre esta ferramenta">i<span class="info-tooltip">Karoon e CNPC em uma só plataforma: relatórios mensais, acompanhamento de atividades e revisão financeira. Acesso por conta autorizada.</span></span>
+        </div>
+        <p class="card-subtitle">Karoon e CNPC</p>
+        <div class="card-footer">
+          <a class="btn btn-primary" href="https://inovatus-consultoria.github.io/gestao-projetos/MonthlyRep_Azure_Pilot.html" target="_blank" rel="noopener">Abrir plataforma <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="category" aria-label="PROCESSOS INTERNOS">
+    <div class="category-header"><h2>PROCESSOS INTERNOS</h2></div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-top">
+          <div class="card-icon-wrap">
+            <div class="card-icon">🏖</div>
+            <span class="lock-icon" title="Requer login Inovatus">🔒</span>
+          </div>
+          <span class="badge badge-green">Em operação</span>
+        </div>
+                <div class="card-title-row">
+          <h3>Férias</h3>
+          <span class="info-icon" tabindex="0" aria-label="Sobre esta ferramenta">i<span class="info-tooltip">Cadastro de períodos de férias da equipe.</span></span>
+        </div>
+        <div class="card-footer">
+          <a class="btn btn-primary" href="https://inovatus-consultoria.github.io/ferias/ferias_final.html" target="_blank" rel="noopener">Abrir ferramenta <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
   </div>
 
   <div class="footer-note">As ferramentas têm regras próprias de acesso e processamento de dados. Consulte as orientações em cada página.
