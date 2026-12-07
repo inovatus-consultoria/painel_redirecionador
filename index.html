@@ -42,7 +42,17 @@ h1, h2, h3, .serif { font-family:'DM Sans', Arial, sans-serif; font-weight:800; 
 .hero h1 { font-size:34px; margin:0; }
 .hero .subtitle { font-size:14px; color:var(--ink3); margin-top:6px; max-width:560px; }
 
-.categories { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:22px; align-items:start; }
+.platform { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:24px 28px; margin-bottom:30px; border-radius:var(--radius); background:var(--accent); color:#fff; box-shadow:var(--shadow); }
+.platform-copy { max-width:760px; }
+.platform-eyebrow { display:flex; align-items:center; gap:10px; margin:0 0 8px; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#C5E2D8; }
+.platform .badge { margin:0; background:#E6F1EB; color:var(--accent); }
+.platform h2 { margin:0; color:#fff; font-size:25px; line-height:1.2; }
+.platform p { margin:8px 0 0; color:#E0EEE8; font-size:13px; line-height:1.5; }
+.platform-action { flex:0 0 auto; }
+.platform .btn-primary { background:#fff; color:var(--accent); font-size:13px; font-weight:700; padding:11px 16px; }
+.platform .btn-primary:hover { background:var(--green-light); }
+
+.categories { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:22px; align-items:start; }
 .category { min-width:0; }
 .category-chat { border-left:1px solid var(--border); padding-left:22px; }
 .category-chat .card { min-height:136px; }
@@ -133,7 +143,11 @@ h1, h2, h3, .serif { font-family:'DM Sans', Arial, sans-serif; font-weight:800; 
 @media (max-width:760px) {
   .page { padding:28px 20px 40px; }
   .categories { grid-template-columns:1fr; gap:26px; }
+  .hero-brand { flex-direction:column; align-items:flex-start; gap:12px; }
   .hero h1 { font-size:26px; }
+  .platform { flex-direction:column; align-items:stretch; padding:22px; }
+  .platform h2 { font-size:22px; }
+  .platform-action .btn { justify-content:center; width:100%; }
 }
 </style>
 </head>
@@ -149,6 +163,17 @@ h1, h2, h3, .serif { font-family:'DM Sans', Arial, sans-serif; font-weight:800; 
       </div>
     </div>
   </div>
+
+  <section class="platform" aria-labelledby="platform-title">
+    <div class="platform-copy">
+      <div class="platform-eyebrow">Gestão de Projetos <span class="badge">Piloto</span></div>
+      <h2 id="platform-title">Plataforma de Projetos · Karoon e CNPC</h2>
+      <p>Relatórios mensais, acompanhamento de atividades e revisão financeira em um só lugar. Acesso por conta autorizada.</p>
+    </div>
+    <div class="platform-action">
+      <a class="btn btn-primary" href="https://inovatus-consultoria.github.io/gestao-projetos/MonthlyRep_Azure_Pilot.html" target="_blank" rel="noopener">Abrir plataforma <span class="arrow">&#8594;</span></a>
+    </div>
+  </section>
 
   <div class="categories">
 
@@ -284,51 +309,6 @@ h1, h2, h3, .serif { font-family:'DM Sans', Arial, sans-serif; font-weight:800; 
     </div>
   </div>
 
-  <!-- ===================== GESTAO DE PROJETOS ===================== -->
-  <div class="category">
-    <div class="category-header">
-      <p class="category-eyebrow">Gestão de Projetos</p>
-      <h2>Painéis por Cliente</h2>
-    </div>
-    <div class="grid">
-
-      <div class="card">
-        <div class="card-top">
-          <div class="card-icon-wrap">
-            <div class="card-icon">&#128204;</div>
-            <span class="lock-icon" title="Requer login Inovatus">&#128274;</span>
-          </div>
-          <span class="badge badge-green">Em operação</span>
-        </div>
-                <div class="card-title-row">
-          <h3>Gestão de Projetos — Karoon</h3>
-          <span class="info-icon" tabindex="0" aria-label="Sobre esta ferramenta">i<span class="info-tooltip">Painel de gerenciamento do projeto Karoon: relatório mensal, acompanhamento de marcos e finanças.</span></span>
-        </div>
-        <div class="card-footer">
-          <a class="btn btn-primary" href="https://inovatus-consultoria.github.io/gestao-projetos/gestao_projetos.html" target="_blank" rel="noopener">Abrir ferramenta <span class="arrow">&#8594;</span></a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-top">
-          <div class="card-icon-wrap">
-            <div class="card-icon">&#128204;</div>
-            <span class="lock-icon" title="Requer login Inovatus">&#128274;</span>
-          </div>
-          <span class="badge badge-green">Em operação</span>
-        </div>
-                <div class="card-title-row">
-          <h3>Gestão de Projetos — CNPC</h3>
-          <span class="info-icon" tabindex="0" aria-label="Sobre esta ferramenta">i<span class="info-tooltip">Painel de gerenciamento do projeto CNPC: relatório mensal, acompanhamento de marcos e finanças.</span></span>
-        </div>
-        <div class="card-footer">
-          <a class="btn btn-primary" href="https://inovatus-consultoria.github.io/gestao-projetos-cnpc/gestao_projetos_cnpc.html" target="_blank" rel="noopener">Abrir ferramenta <span class="arrow">&#8594;</span></a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
   <!-- ===================== CHATGPT ===================== -->
   <div class="category category-chat">
     <div class="category-header">
@@ -374,8 +354,8 @@ h1, h2, h3, .serif { font-family:'DM Sans', Arial, sans-serif; font-weight:800; 
   </div>
   </div>
 
-  <div class="footer-note">Todas as ferramentas processam os arquivos localmente no navegador — nenhum dado é enviado para servidor.
-  <div class="legend-note">&#128274; = requer login Inovatus para acessar.</div>
+  <div class="footer-note">As ferramentas têm regras próprias de acesso e processamento de dados. Consulte as orientações em cada página.
+  <div class="legend-note">&#128274; = requer acesso autorizado.</div>
   </div>
 
 </div>
